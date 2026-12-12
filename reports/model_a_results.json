@@ -1,0 +1,44 @@
+{
+  "final_model": "Tuned Random Forest",
+  "best_params": {
+    "clf__max_features": 0.1,
+    "clf__min_samples_leaf": 2,
+    "clf__n_estimators": 500
+  },
+  "trained_on": "train + val (661 images)",
+  "features": "1764 HOG + 48 HSV colour histogram",
+  "validation": {
+    "Baseline SVM (default)": {
+      "accuracy": 0.6581,
+      "macro_f1": 0.6677
+    },
+    "Tuned SVM (PCA-HOG + colour)": {
+      "accuracy": 0.7179,
+      "macro_f1": 0.7479
+    },
+    "Tuned Random Forest": {
+      "accuracy": 0.7179,
+      "macro_f1": 0.7217
+    }
+  },
+  "repeated_cv_trainval_macro_f1": {
+    "Baseline SVM (default)": {
+      "mean": 0.5808,
+      "std": 0.0445
+    },
+    "Tuned SVM (PCA-HOG + colour)": {
+      "mean": 0.6128,
+      "std": 0.0321
+    },
+    "Tuned Random Forest": {
+      "mean": 0.6372,
+      "std": 0.0546
+    }
+  },
+  "test": {
+    "accuracy": 0.6838,
+    "macro_f1": 0.6701,
+    "weighted_f1": 0.6839
+  },
+  "seed": 42
+}
