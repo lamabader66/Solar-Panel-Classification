@@ -1,5 +1,0 @@
-# --- added by Role 2 (preprocessing) ---
-# raw images stay out of Git (download from Kaggle into data/raw/)
-data/raw/
-__pycache__/
-.ipynb_checkpoints/
