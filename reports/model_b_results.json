@@ -1,0 +1,94 @@
+{
+  "final_model": "MobileNetV2 (transfer learning)",
+  "selection_rule": "highest validation macro-F1; ties -> custom CNN",
+  "seed": 42,
+  "common": {
+    "img_size": [
+      224,
+      224
+    ],
+    "batch_size": 32,
+    "optimizer": "Adam",
+    "loss": "sparse_categorical_crossentropy",
+    "class_weight": "balanced (train set)",
+    "early_stopping": {
+      "monitor": "val_loss",
+      "patience": 10,
+      "restore_best_weights": true
+    },
+    "augmentation": "flip(h), rotation 0.05, zoom 0.10, brightness 0.10, contrast 0.10 (train only)"
+  },
+  "custom_cnn": {
+    "params": 539366,
+    "epochs_run": 43,
+    "best_epoch": 33,
+    "lr": 0.001,
+    "validation": {
+      "accuracy": 0.7264957264957265,
+      "macro_f1": 0.7274722065519029,
+      "weighted_f1": 0.7266034316318947
+    },
+    "test": {
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.643828752678498,
+      "weighted_f1": 0.6608249085524781
+    }
+  },
+  "mobilenetv2": {
+    "params": 2265670,
+    "weights": "imagenet",
+    "head_epochs": 30,
+    "fine_tune_epochs": 12,
+    "fine_tuned_layers": 30,
+    "lr_head": 0.001,
+    "lr_fine_tune": 1e-05,
+    "validation": {
+      "accuracy": 0.811965811965812,
+      "macro_f1": 0.8288061837201005,
+      "weighted_f1": 0.8124776889422991
+    },
+    "test": {
+      "accuracy": 0.811965811965812,
+      "macro_f1": 0.7993727814171464,
+      "weighted_f1": 0.8105849286037498
+    }
+  },
+  "per_class_test_final": {
+    "Bird-drop": {
+      "precision": 0.857,
+      "recall": 0.818,
+      "f1": 0.837,
+      "support": 22
+    },
+    "Clean": {
+      "precision": 0.711,
+      "recall": 0.964,
+      "f1": 0.818,
+      "support": 28
+    },
+    "Dusty": {
+      "precision": 0.846,
+      "recall": 0.815,
+      "f1": 0.83,
+      "support": 27
+    },
+    "Electrical-damage": {
+      "precision": 0.917,
+      "recall": 0.786,
+      "f1": 0.846,
+      "support": 14
+    },
+    "Physical-Damage": {
+      "precision": 0.75,
+      "recall": 0.667,
+      "f1": 0.706,
+      "support": 9
+    },
+    "Snow-Covered": {
+      "precision": 0.917,
+      "recall": 0.647,
+      "f1": 0.759,
+      "support": 17
+    }
+  }
+}
