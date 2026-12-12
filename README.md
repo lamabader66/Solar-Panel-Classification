@@ -42,8 +42,11 @@ Solar-Panel-Classification/
 │   └── processed/
 │
 ├── notebooks/
-│   └── 01_dataset_exploration.ipynb
+│   ├── 01_dataset_exploration.ipynb
+│   ├── 02_preprocessing.ipynb
+│   └── 03_model_a.ipynb        # Model A: SVM & Random Forest (HOG + colour features)
 │
+├── models/                     # saved trained models (model_a_final.joblib)
 ├── src/
 ├── reports/
 ├── README.md
